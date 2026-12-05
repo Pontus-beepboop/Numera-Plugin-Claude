@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Pontus-beepboop/numera",
+  "title": "Numera: Swedish bookkeeping",
+  "description": "Swedish bookkeeping: BAS accounts, VAT, payroll, Peppol e-invoices, year-end. AI drafts, you decide.",
+  "version": "1.0.0",
+  "websiteUrl": "https://usenumera.se",
+  "repository": {
+    "url": "https://github.com/Pontus-beepboop/Numera-Plugin-Claude",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://usenumera.se/_s/shared/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://usenumera.se/_s/shared/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.usenumera.se/mcp"
+    }
+  ]
+}

@@ -22,4 +22,5 @@ description: Ger en kort översikt över företaget i Numera på enkel svenska, 
 - Siffrorna kommer alltid från Numera, aldrig från minnet eller egna uppskattningar.
 - Säg tydligt om bokföringen är i **testläge** (då är siffrorna övningsdata).
 - Ge inga råd om skatteplanering som kräver en redovisningskonsult; säg det i stället.
-- Verktygen är bara läsning här. Erbjud som nästa steg att bokföra utkasten, kontrollera bokföringen, förbereda momsen eller göra månadsavslut (skillsen `bokfor`, `kolla`, `moms`, `manad`), eller att skapa en faktura (`faktura`).
+- Verktygen är bara läsning här. Erbjud som nästa steg att bokföra utkasten, kontrollera bokföringen, förbereda momsen eller göra månadsavslut (skillsen `bokfor`, `kolla`, `moms`, `manad`), att skapa en faktura (`faktura`), se vad som ska betalas (`leverantor`), göra löner (`lon`), visa en rapport (`rapport`) eller förbereda bokslutet (`bokslut`).
+- Har kontot flera företag (byrå): `list_companies` visar vad som väntar i vart och ett.

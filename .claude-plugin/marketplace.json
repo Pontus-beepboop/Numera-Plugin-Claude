@@ -1,6 +1,6 @@
 {
   "name": "numera",
-  "description": "Numera, enkel bokföring för enskild firma och aktiebolag. Claude läser bokföringen, lägger in förslag som utkast och bokför när du ber om det.",
+  "description": "Numera, svensk bokföring för enskild firma och aktiebolag (BAS, moms, lön, Peppol, bokslut). Claude läser bokföringen, lägger in förslag som utkast och bokför när du ber om det.",
   "owner": {
     "name": "Pontus Magnusson",
     "email": "support@usenumera.se"
@@ -9,8 +9,8 @@
     {
       "name": "numera",
       "source": "./plugins/numera",
-      "description": "Arbetsflöden för Numera i Claude: översikt, fakturor, bokför utkast, kvitton i e-posten, kontrollera, personal, moms, månadsavslut och dagskassa. Claude bokför bara när du ber om det och visar allt den bokfört.",
-      "version": "0.7.0"
+      "description": "Arbetsflöden för Numera i Claude: översikt, fakturor och offerter, bokför kvitton, kvitton i e-posten, leverantörsfakturor, dagskassa, moms, löner, personal, rapporter, månadsavslut, bokslut och kontroll. Claude bokför bara när du ber om det och visar allt den bokfört.",
+      "version": "0.8.0"
     },
     {
       "name": "numera-mac",

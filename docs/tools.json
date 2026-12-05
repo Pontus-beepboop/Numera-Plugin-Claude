@@ -1,0 +1,760 @@
+{
+  "source": "Pontus-beepboop/numera README.md och Web/packages/core/src/NumeraMCP*.ts",
+  "synced": "2026-12-05",
+  "categories": [
+    {
+      "key": "company",
+      "sv": "Företaget och översikt",
+      "en": "Company and overview"
+    },
+    {
+      "key": "vouchers",
+      "sv": "Verifikationer, utkast och underlag",
+      "en": "Vouchers, drafts and documents"
+    },
+    {
+      "key": "sales",
+      "sv": "Kundfakturor, offerter, kunder och artiklar",
+      "en": "Invoices, quotes, customers and articles"
+    },
+    {
+      "key": "purchasing",
+      "sv": "Leverantörer, inköp och lager",
+      "en": "Suppliers, purchasing and stock"
+    },
+    {
+      "key": "bank",
+      "sv": "Bank och dagskassa",
+      "en": "Bank and daily takings"
+    },
+    {
+      "key": "tax",
+      "sv": "Moms och skatt",
+      "en": "VAT and tax"
+    },
+    {
+      "key": "payroll",
+      "sv": "Lön, personal, tid och körjournal",
+      "en": "Payroll, staff, time and mileage"
+    },
+    {
+      "key": "projects",
+      "sv": "Projekt",
+      "en": "Projects"
+    },
+    {
+      "key": "reports",
+      "sv": "Rapporter, budget och nyckeltal",
+      "en": "Reports, budget and KPIs"
+    },
+    {
+      "key": "yearend",
+      "sv": "Periodiseringar, anläggningar och bokslut",
+      "en": "Accruals, fixed assets and year-end"
+    },
+    {
+      "key": "transfer",
+      "sv": "Import och export (SIE)",
+      "en": "Import and export (SIE)"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "bokfor_utkast",
+      "title": "Bokför mina utkast"
+    },
+    {
+      "name": "oversikt",
+      "title": "Hur går det för företaget?"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_company",
+      "category": "company",
+      "read_only": true,
+      "description_sv": "Företagsuppgifter, metod, testläge/låst läge och en översikt (resultat, moms med deklarationsdatum, bank, skatt, antal utkast)"
+    },
+    {
+      "name": "list_companies",
+      "category": "company",
+      "read_only": true,
+      "description_sv": "Byråöversikten: alla företag i kontot med det som väntar i vart och ett"
+    },
+    {
+      "name": "lookup_company",
+      "category": "company",
+      "read_only": true,
+      "description_sv": "Slår upp ett organisationsnummer i Bolagsverkets register (när företaget sätts upp i chatten)"
+    },
+    {
+      "name": "setup_company",
+      "category": "company",
+      "read_only": false,
+      "description_sv": "Lägger upp företaget i Numera efter en förhandsvisning och användarens ja"
+    },
+    {
+      "name": "save_company_instructions",
+      "category": "company",
+      "read_only": false,
+      "description_sv": "Sparar företagets egna instruktioner för bokföringen (högst 2 000 tecken)"
+    },
+    {
+      "name": "list_notifications",
+      "category": "company",
+      "read_only": true,
+      "description_sv": "Samma som klockan i Numera: inkomna e-fakturor som väntar på att bokföras och raderna i Att göra, med var i Numera de görs"
+    },
+    {
+      "name": "audit",
+      "category": "company",
+      "read_only": true,
+      "description_sv": "Samma kontroll som sidan Kontroll: en prioriterad lista över fel och luckor. Ändrar inget"
+    },
+    {
+      "name": "month_close_status",
+      "category": "company",
+      "read_only": true,
+      "description_sv": "Visa checklista och resultat för \"Stäng månaden på 2 min\" (bank, kvitton, utkast, periodiseringar, löner, frågor)"
+    },
+    {
+      "name": "numera_receipts",
+      "category": "company",
+      "read_only": false,
+      "description_sv": "Kvittona för det användaren har betalat till Numera (abonnemang, e-faktura och Numera AI utöver det som ingår). Med `receipt_id` läggs kvittot som utkast med PDF:en som underlag (5420, 2640, 1930). Bokför inget"
+    },
+    {
+      "name": "list_drafts",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Utkasten som väntar, med början av den utlästa texten"
+    },
+    {
+      "name": "get_voucher",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "En verifikation eller ett utkast med hela underlaget som bild (PDF-sidor som bilder) och utläst text"
+    },
+    {
+      "name": "attach_document",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Lägger in en bild eller PDF som användaren gett Claude/ChatGPT: nytt utkast som läses av som ett kvitto, eller underlag på ett befintligt utkast eller en verifikation (högst 5 MB, samma underlag två gånger stoppas). Bokför aldrig"
+    },
+    {
+      "name": "list_vouchers",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Sök i grundboken på datum, text, motpart och konto"
+    },
+    {
+      "name": "search_accounts",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Sök i kontoplanen med förklaringar och exempel"
+    },
+    {
+      "name": "account_balances",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Saldon per konto för en period"
+    },
+    {
+      "name": "propose_booking",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Skapar eller uppdaterar ett **utkast**, bokför aldrig. Köp på 1220/1210 får en avskrivningsplan (standard 5 år, `depreciation_years`, 0 = ingen) så att inventarien hamnar i anläggningsregistret. Köp under ett halvt prisbasbelopp (prisbasbeloppet per år i `AssetRules`) får ingen plan av sig själv och en varning om att 5410 oftast är enklare"
+    },
+    {
+      "name": "book_vouchers",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Bokför utkast, bara när användaren uttryckligen ber om det. Visar allt som bokfördes"
+    },
+    {
+      "name": "correct_voucher",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Rättar en bokförd verifikation med en rättelseverifikation (utkast för den rätta)"
+    },
+    {
+      "name": "list_voucher_gaps",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Luckor i verifikationsnumreringen och om de är förklarade"
+    },
+    {
+      "name": "list_voucher_comments",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Lista kommentarer och obesvarade frågor på en verifikation eller i hela bokföringen"
+    },
+    {
+      "name": "add_voucher_comment",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Lägg till en kommentar eller fråga på en verifikation eller ett utkast (utanför sigillet)"
+    },
+    {
+      "name": "resolve_voucher_comment",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Markera en fråga på en verifikation som besvarad (eller öppna den igen)"
+    },
+    {
+      "name": "save_counterparty_rule",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Lägger till, ändrar eller tar bort en motpartsregel. Slår aldrig på automatisk bokföring"
+    },
+    {
+      "name": "list_invoice_inbox",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Fakturainkorgens adress och mejlen som väntar (öppnas på enheten, bara för ägaren)"
+    },
+    {
+      "name": "import_invoice_inbox",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Gör ett avläst och konterat **utkast** av ett mejl i fakturainkorgen med bilagorna som underlag (samma som när mejlen tas in av sig själva, 2026-12-03)"
+    },
+    {
+      "name": "find_receipts_in_mail",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Kvittokollen (Mac-appen, och via servern när e-posten är delad med kopplingen): letar kvitton i de kopplade e-postadresserna för en period, bara läsning. Lämnar också mejlen reglerna inte kände igen (`other_mails`) och söker i mejlens innehåll med `text`",
+      "availability": "Kvittokollen: Mac-appen, eller servern när e-posten är delad med kopplingen"
+    },
+    {
+      "name": "read_mail",
+      "category": "vouchers",
+      "read_only": true,
+      "description_sv": "Läser ett mejl som Kvittokollen hittat (Mac-appen, och via servern när e-posten är delad med kopplingen)",
+      "availability": "Kvittokollen: Mac-appen, eller servern när e-posten är delad med kopplingen"
+    },
+    {
+      "name": "import_receipts_from_mail",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Importerar valda mejl som utkast eller underlag på bankrader och utkast, aldrig på bokförda verifikationer",
+      "availability": "Kvittokollen: Mac-appen, eller servern när e-posten är delad med kopplingen"
+    },
+    {
+      "name": "list_invoices",
+      "category": "sales",
+      "read_only": true,
+      "description_sv": "Kundfakturor, kreditfakturor, offerter, proformafakturor och orderbekräftelser, eller leverantörsfakturor, med status och obetalt"
+    },
+    {
+      "name": "create_invoice_draft",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Skapar ett **utkast** till faktura, offert, proformafaktura eller orderbekräftelse, som du gör klart och skickar själv"
+    },
+    {
+      "name": "issue_invoice",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Gör ett fakturautkast klart: numret sätts och fakturan bokförs. Användaren skickar den i Numera"
+    },
+    {
+      "name": "invoice_send_options",
+      "category": "sales",
+      "read_only": true,
+      "description_sv": "Hur en faktura kan skickas (e-faktura och e-post, e-faktura, e-post från Numera, PDF) och vad Numera föreslår. Skickar inget"
+    },
+    {
+      "name": "create_credit_note",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Krediterar en faktura, helt eller delvis"
+    },
+    {
+      "name": "register_payment",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Registrerar en betalning på en kund- eller leverantörsfaktura, även delbetalning"
+    },
+    {
+      "name": "batch_remind_overdue",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Förhandsvisar (`dry_run = true`) eller skapar påminnelser för alla förfallna kundfakturor med valbar avtalad påminnelseavgift. Användaren skickar mejlen i Numera"
+    },
+    {
+      "name": "payment_details",
+      "category": "sales",
+      "read_only": true,
+      "description_sv": "Betalningsuppgifterna på fakturorna (bankgiro, plusgiro, bankkonto, IBAN, Swish), vilka QR-koder fakturorna får och det som ser fel ut. Läser bara: uppgifterna ändrar användaren själv"
+    },
+    {
+      "name": "quote_responses",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Kundernas svar på offertlänkarna (godkänd eller avböjd, namn och meddelande) och uppdaterar offertens status"
+    },
+    {
+      "name": "quote_to_invoice",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Gör ett **utkast** till faktura av en klar offert, proformafaktura eller orderbekräftelse"
+    },
+    {
+      "name": "list_recurring_invoices",
+      "category": "sales",
+      "read_only": true,
+      "description_sv": "Mallarna för återkommande fakturor: kund, rader, intervall, nästa datum och slutdatum"
+    },
+    {
+      "name": "save_recurring_invoice",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Lägger till eller ändrar en mall för återkommande faktura. Skapar utkast, skickar och bokför inget"
+    },
+    {
+      "name": "run_recurring_invoices",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Skapar utkast för månadens förfallna återkommande fakturor, och gör dem klara och bokför dem direkt med `issue = true`. Användaren skickar mejlen i Numera"
+    },
+    {
+      "name": "list_customers",
+      "category": "sales",
+      "read_only": true,
+      "description_sv": "Kundregistret (personnummer visas bara med de fyra sista siffrorna) och obetalt per kund"
+    },
+    {
+      "name": "create_customer",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Lägger till en kund, stoppas om samma namn eller organisationsnummer redan finns"
+    },
+    {
+      "name": "update_customer",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Ändrar en befintlig kund (bara fälten som skickas), eller arkiverar den"
+    },
+    {
+      "name": "list_articles",
+      "category": "sales",
+      "read_only": true,
+      "description_sv": "Artikelregistret (varor och tjänster) med pris, enhet, moms, intäktskonto och ROT/RUT-typ"
+    },
+    {
+      "name": "save_article",
+      "category": "sales",
+      "read_only": false,
+      "description_sv": "Lägger till eller ändrar en artikel. Vid ändring ändras bara fälten som skickas. Fakturor påverkas inte"
+    },
+    {
+      "name": "list_suppliers",
+      "category": "purchasing",
+      "read_only": true,
+      "description_sv": "Leverantörsregistret med adress, betalningsvillkor och bankuppgifter"
+    },
+    {
+      "name": "save_supplier",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Lägger till eller ändrar en leverantör, stoppas om samma namn eller organisationsnummer redan finns. Bankuppgifter blir förslag som användaren godkänner"
+    },
+    {
+      "name": "supplier_overview",
+      "category": "purchasing",
+      "read_only": true,
+      "description_sv": "Per leverantör: köpt i år, obetalt, förfallet, senaste köp, inköpsorder på väg, eller en leverantörs kvitton och fakturor"
+    },
+    {
+      "name": "supplier_credit_note",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Utkast till en kreditnota från en leverantör på en bokförd leverantörsfaktura (backar kostnad och moms, minskar skulden när den bokförs)"
+    },
+    {
+      "name": "attest_status",
+      "category": "purchasing",
+      "read_only": true,
+      "description_sv": "Attest av leverantörsfakturor: regeln och vilka fakturor som väntar på attest. Läser bara, attestera gör en person själv"
+    },
+    {
+      "name": "list_purchase_orders",
+      "category": "purchasing",
+      "read_only": true,
+      "description_sv": "Inköpsordrarna med status, beställt och mottaget antal och kopplad leverantörsfaktura"
+    },
+    {
+      "name": "save_purchase_order",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Skapar eller ändrar ett **utkast** till inköpsorder. Bokförs och skickas inte"
+    },
+    {
+      "name": "receive_purchase_order",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Tar emot en leverans (allt som är kvar eller valda rader), lagerförda varor går in i lagret"
+    },
+    {
+      "name": "list_stock",
+      "category": "purchasing",
+      "read_only": true,
+      "description_sv": "Lagret: saldo, inköpspris, värde, beställningspunkt och vad som behöver beställas, eller en varas historik"
+    },
+    {
+      "name": "save_stock_item",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Slår på lagerföring för en vara (startsaldo, inköpspris, beställningspunkt, leverantör). Bokför inget"
+    },
+    {
+      "name": "stock_change",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Inleverans, inventering (räknat saldo) eller justering med orsak"
+    },
+    {
+      "name": "list_bank_transactions",
+      "category": "bank",
+      "read_only": true,
+      "description_sv": "Bankens rader och skattekontot (1630) med status, kopplade verifikationer och saldo mot bokföringen"
+    },
+    {
+      "name": "import_bank_transactions",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Läser in ett kontoutdrag (CSV-text) och kopplar säkra träffar"
+    },
+    {
+      "name": "match_bank_transaction",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Kopplar en bankrad till en verifikation eller faktura"
+    },
+    {
+      "name": "fetch_bank_transactions",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Hämtar nytt från bankerna som är kopplade under Bank (bankkopplingen), utan fil. Inget bokförs (där bankens godkännande finns: apparna och webbappen)"
+    },
+    {
+      "name": "list_day_cash",
+      "category": "bank",
+      "read_only": true,
+      "description_sv": "Dagskassorna med läge, vad som ligger på väg till banken (1580 till 1582), dagar som saknas, bankrader som ser ut som utbetalningar och Swish på banken"
+    },
+    {
+      "name": "add_day_cash",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Lägger in en dags försäljning (per momssats och betalsätt) som **utkast**"
+    },
+    {
+      "name": "swish_to_day_cash",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Gör en dagskassa per dag (utkast) av bankens Swish-inbetalningar och kopplar raderna"
+    },
+    {
+      "name": "propose_payout",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Skapar ett **utkast** för en utbetalning från kortinlösaren, Swish eller en betaltjänst, med avgiften på 6570"
+    },
+    {
+      "name": "fetch_day_cash",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Hämtar dagarna som saknas från Zettle eller Stripe som utkast (där Numera har nyckeln: apparna och webbappen)"
+    },
+    {
+      "name": "import_ecommerce_payout",
+      "category": "bank",
+      "read_only": false,
+      "description_sv": "Importera CSV-utbetalningsrapporter från Shopify, WooCommerce eller Klarna som dagskassa-utkast"
+    },
+    {
+      "name": "vat_report",
+      "category": "tax",
+      "read_only": true,
+      "description_sv": "Momsdeklarationen ruta för ruta, sista dag, om momsen är avräknad och kontrollerna före filen"
+    },
+    {
+      "name": "settle_vat",
+      "category": "tax",
+      "read_only": false,
+      "description_sv": "Avräknar momsen för en avslutad period"
+    },
+    {
+      "name": "oss_report",
+      "category": "tax",
+      "read_only": true,
+      "description_sv": "OSS-deklarationen för ett kvartal i euro: per land, momssats och varor eller tjänster, rättelser och moms att betala"
+    },
+    {
+      "name": "control_statements",
+      "category": "tax",
+      "read_only": true,
+      "description_sv": "Kontrolluppgifter för ett inkomstår: utbetald utdelning, om KU31 ska lämnas och sista dag. Skapar ingen fil"
+    },
+    {
+      "name": "ab_tax_overview",
+      "category": "tax",
+      "read_only": true,
+      "description_sv": "Skatteöversikt för aktiebolagsägare: löneuttag mot brytpunkt för statlig skatt, 2026 års 3:12/K10-utrymme och kvarvarande periodiseringsfond"
+    },
+    {
+      "name": "list_employees",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "De anställda med lön, skattetabell och lönekonto (personnummer visas bara med de fyra sista siffrorna)"
+    },
+    {
+      "name": "save_employee",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Lägger till eller ändrar en anställd"
+    },
+    {
+      "name": "run_payroll",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Kör månadens löner: lönebeskeden blir utkast"
+    },
+    {
+      "name": "post_payslips",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Bokför godkända lönebesked"
+    },
+    {
+      "name": "payroll_summary",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Lönerna för en månad och arbetsgivardeklarationens summor (utan personnummer)"
+    },
+    {
+      "name": "book_agi_payment",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Bokför att arbetsgivardeklarationens skatt och avgifter har dragits från skattekontot"
+    },
+    {
+      "name": "book_vacation_accrual",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Bokför semesterskulden"
+    },
+    {
+      "name": "list_tax_tables",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Skattetabellerna i Numera, vilka anställda som använder vilken och vilka som saknas för året"
+    },
+    {
+      "name": "list_absences",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Frånvaro och timmar per anställd, status (godkänd, rapporterad, nekad), semestersaldo och förslaget till nästa lön"
+    },
+    {
+      "name": "add_absence",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Lägger in sjukdom, vab, föräldraledighet, semester, tjänstledighet eller ledigt med lön. Räknas in i nästa lön, bokför inget"
+    },
+    {
+      "name": "add_hours",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Rapporterar arbetade timmar, övertid eller OB en dag. Betalas med lönen månaden efter, bokför inget"
+    },
+    {
+      "name": "unsocial_rules",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Företagets OB-tider: dagar, klockslag och OB-tillägg per timme"
+    },
+    {
+      "name": "save_unsocial_rule",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Lägger till eller ändrar en OB-tid. Påverkar löner som räknas härefter"
+    },
+    {
+      "name": "personnel_reminders",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Det som behöver göras för personalen: provanställning, visstid, anställningsbevis, Försäkringskassan, semesterår och rapporter att godkänna"
+    },
+    {
+      "name": "list_staff_reports",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Det personalen har skickat från Min anställning och som väntar: tid att attestera, frånvaro att godkänna, utlägg som kvittoutkast, utlägg att betala tillbaka och resor. Ändrar inget"
+    },
+    {
+      "name": "list_time",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Tidrapporterna för en period (standard innevarande vecka) med summor per anställd (rapporterat, godkänt, väntar, övertid, dagar utan tid) och per projekt"
+    },
+    {
+      "name": "add_time",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Lägger in tid för en anställd (timmar eller start, slut och rast, med projekt). Väntar på attest"
+    },
+    {
+      "name": "attest_time",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Godkänner eller nekar tid som väntar på attest, bara när användaren ber om det. Tid i en lön ändras aldrig"
+    },
+    {
+      "name": "list_mileage",
+      "category": "payroll",
+      "read_only": true,
+      "description_sv": "Körjournalen för en period: resor, summor per förare, bilar med senaste mätarställning och sparade rutter"
+    },
+    {
+      "name": "add_mileage_trip",
+      "category": "payroll",
+      "read_only": false,
+      "description_sv": "Lägger till en resa (eller en sparad rutt), med hemresan om du vill. Bokför inget"
+    },
+    {
+      "name": "list_projects",
+      "category": "projects",
+      "read_only": true,
+      "description_sv": "Projekten med intäkter, kostnader, resultat, obetalt, inlagt men inte bokfört, budget och prognos (räknat ur bokföringen)"
+    },
+    {
+      "name": "project_summary",
+      "category": "projects",
+      "read_only": true,
+      "description_sv": "Ett projekt i detalj: kostnader per slag, täckningsbidrag, betalt och obetalt, prognos och händelserna"
+    },
+    {
+      "name": "save_project",
+      "category": "projects",
+      "read_only": false,
+      "description_sv": "Lägger upp eller ändrar ett projekt (namn, kund, ansvarig, datum, status, budget). Bokför inget"
+    },
+    {
+      "name": "set_project",
+      "category": "projects",
+      "read_only": false,
+      "description_sv": "Sätter projekt på en verifikation eller fördelar den i procent. Utkast: raderna ändras. Bokförd: sparas bredvid bokföringen och loggas"
+    },
+    {
+      "name": "bill_project",
+      "category": "projects",
+      "read_only": false,
+      "description_sv": "Listar ofakturerade godkända timmar och projektutlägg (`dry_run = true`) eller skapar ett kundfakturautkast och märker tidposterna med fakturan"
+    },
+    {
+      "name": "report",
+      "category": "reports",
+      "read_only": true,
+      "description_sv": "Resultaträkning för en period eller balansräkning per ett datum"
+    },
+    {
+      "name": "financial_kpis",
+      "category": "reports",
+      "read_only": true,
+      "description_sv": "Nyckeltal (soliditet, kassalikviditet, rörelsemarginal, vinstmarginal, rörelsekapital) samt resultat och tillgångar jämfört med föregående år"
+    },
+    {
+      "name": "cashflow_forecast",
+      "category": "reports",
+      "read_only": true,
+      "description_sv": "6 eller 12 månaders kassaflödesprognos utifrån kassa/bank, kundfordringar, leverantörsskulder, återkommande fakturor, moms samt rullande snitt för löner och driftkostnader"
+    },
+    {
+      "name": "budget_report",
+      "category": "reports",
+      "read_only": true,
+      "description_sv": "Företagsbudgeten per konto jämfört med bokfört utfall för valt räkenskapsår"
+    },
+    {
+      "name": "save_budget",
+      "category": "reports",
+      "read_only": false,
+      "description_sv": "Sparar företagsbudgeten per konto (helår eller tolv månader), valfritt med föregående års utfall som start"
+    },
+    {
+      "name": "list_cost_centers",
+      "category": "reports",
+      "read_only": true,
+      "description_sv": "Kostnadsställena, om de används, och kontoreglerna med standardkostnadsställe"
+    },
+    {
+      "name": "save_cost_center",
+      "category": "reports",
+      "read_only": false,
+      "description_sv": "Lägger till, byter namn på eller avslutar ett kostnadsställe (koden går inte att byta om den används)"
+    },
+    {
+      "name": "list_accruals",
+      "category": "yearend",
+      "read_only": true,
+      "description_sv": "Lista löpande periodiseringsplaner och förfallna månader t.o.m. ett datum"
+    },
+    {
+      "name": "create_accrual",
+      "category": "yearend",
+      "read_only": false,
+      "description_sv": "Skapa en periodiseringsplan (förutbetald/upplupen kostnad eller intäkt över 2 till 60 månader) med valfri inledande omföring"
+    },
+    {
+      "name": "post_accrual_month",
+      "category": "yearend",
+      "read_only": false,
+      "description_sv": "Skapa utkast eller bokför en förfallen periodiseringsmånad (eller alla förfallna t.o.m. ett datum)"
+    },
+    {
+      "name": "list_assets",
+      "category": "yearend",
+      "read_only": true,
+      "description_sv": "Anläggningsregistret med restvärden och avskrivning som inte är bokförd, och inköp på 1220/1210 som saknar avskrivningsplan"
+    },
+    {
+      "name": "set_depreciation_plan",
+      "category": "yearend",
+      "read_only": false,
+      "description_sv": "Sätter, ändrar eller tar bort avskrivningsplanen på ett inköp på 1220/1210 (utkast eller bokförd). Bokför inget, ändringen loggas"
+    },
+    {
+      "name": "book_depreciation",
+      "category": "yearend",
+      "read_only": false,
+      "description_sv": "Bokför avskrivningarna enligt anläggningsregistret"
+    },
+    {
+      "name": "year_end_readiness",
+      "category": "yearend",
+      "read_only": true,
+      "description_sv": "Checklistan inför bokslutet, resultat före skatt och föreslagen bolagsskatt"
+    },
+    {
+      "name": "close_year",
+      "category": "yearend",
+      "read_only": false,
+      "description_sv": "Bokslutet: låser året, bara när användaren uttryckligen ber om det"
+    },
+    {
+      "name": "export_sie",
+      "category": "transfer",
+      "read_only": true,
+      "description_sv": "Räkenskapsårets SIE 4-fil som text. Ändrar inget"
+    },
+    {
+      "name": "import_sie",
+      "category": "transfer",
+      "read_only": false,
+      "description_sv": "Förhandsvisar en SIE-fil, och importerar den med `confirm = true` när användaren uttryckligen ber om det"
+    }
+  ]
+}

@@ -23,7 +23,17 @@ Fråga först: **"Använder du Numera-appen på en Mac?"** Välj sedan ett av s�
 3. I Claude-appen: Customize → Plugins, öppna Numera och klicka på Install vid "Numera på Mac".
 4. Stäng Claude-appen helt (⌘Q) och öppna den igen. Starta en ny chatt.
 
-**Nej (webben, Windows eller bara iPhone):**
+**Nej (webben, Windows, Android eller bara iPhone), enklast med inloggning:**
+1. I Claude: Customize → Connectors, klicka på + och välj Add custom connector.
+2. Skriv Numera som namn och klistra in adressen `https://app.usenumera.se/mcp`. Klicka på Add och sedan Connect.
+3. Ett fönster från Numera öppnas. Logga in, välj företag, läs varningen och godkänn.
+4. Starta en ny chatt.
+
+**Claude Code:** `claude mcp add --transport http numera https://app.usenumera.se/mcp`, starta Claude Code och skriv `/mcp` för att logga in i Numera.
+
+**ChatGPT:** slå på utvecklarläget under Inställningar, Appar, och skapa en app med adressen `https://app.usenumera.se/mcp` och inloggning med OAuth. Logga in i Numera och godkänn.
+
+**Om inloggningen inte fungerar (äldre sätt med egen adress):**
 1. I Numera: Inställningar → Claude och ChatGPT (webben) eller Inställningar → Numera-konto → Claude och ChatGPT (appen). Klicka på Skapa koppling, läs varningen och godkänn.
 2. Kopiera adressen som visas. Den visas bara en gång.
 3. I Claude: Customize → Connectors, klicka på + och välj Add custom connector. Skriv Numera som namn, klistra in adressen och klicka på Add.
@@ -37,5 +47,5 @@ Visa i två eller tre meningar: företagets namn, företagsform, om bokföringen
 
 ## Säkerhet
 
-- Adressen från Numera är en nyckel till bokföringen. Be aldrig användaren klistra in den i chatten och skriv aldrig ut den. Har den kommit ut: ta bort kopplingen i Numera och skapa en ny.
+- Den personliga adressen från Numera (det äldre sättet) är en nyckel till bokföringen. Be aldrig användaren klistra in den i chatten och skriv aldrig ut den. Har den kommit ut: ta bort kopplingen i Numera och skapa en ny.
 - Bokföringen skickas till Anthropic när Claude läser den. Det har användaren godkänt i Numera.

@@ -11,7 +11,7 @@ Ber användaren dig **bokföra** ("bokför utkasten", "bokför allt", "gör klar
 
 1. **Företaget först.** Anropa `get_company`. Notera företagsform (enskild firma eller aktiebolag), momsregistrering, faktura- eller kontantmetoden och om bokföringen är låst. Den informationen styr kontona.
 2. **Kvitton i chatten.** Har användaren gett dig en bild eller PDF av ett kvitto eller en faktura: lägg in varje fil med `attach_document` (`data_base64`, `content_type`, `file_name`). Utan `voucher_id` blir det ett nytt utkast som Numera läser av; med `voucher_id` läggs underlaget på ett utkast som saknar underlag (t.ex. en bankrad). Svarar verktyget `duplicate` finns underlaget redan: lägg inte in det igen, säg var det ligger. Högst 5 MB per fil.
-3. **Hämta utkasten.** `list_drafts` (gärna `only_with_document: true` först). Gruppera dem per motpart, så att alla kvitton från samma butik bokförs likadant.
+3. **Hämta utkasten.** Ligger det mejl i fakturainkorgen (`list_invoice_inbox`): gör utkast av dem med `import_invoice_inbox` först. Sedan `list_drafts` (gärna `only_with_document: true` först). Gruppera dem per motpart, så att alla kvitton från samma butik bokförs likadant.
 4. **För varje utkast:**
    1. `get_voucher` med `include_document: true`. Läs underlaget: datum, säljare, totalbelopp, moms per sats, valuta och om det står "reverse charge".
    2. **Hur har bolaget bokfört motparten förut?** `list_vouchers` med motpartens namn som `query`. Följ samma kontering om inget talar emot det.
@@ -35,4 +35,6 @@ Ber användaren dig **bokföra** ("bokför utkasten", "bokför allt", "gör klar
 - Löner föreslås inte här, de görs under Löner i Numera (Numera stoppar lönekonton i förslag).
 - Hitta aldrig på kvitton, belopp eller motparter. Kan underlaget inte läsas: säg det och hoppa över utkastet.
 - Skapa nya utkast (utan `voucher_id`) bara när användaren uttryckligen ber om det eller ger dig ett underlag i chatten (`attach_document`).
+- Ber användaren att en motpart alltid ska bokföras på ett visst sätt: spara det med `save_counterparty_rule`. Slå aldrig på automatisk bokföring.
+- Ett fel i en bokförd verifikation rättas med `correct_voucher` (rättelseverifikation) när användaren ber om det, aldrig genom att ändra den.
 - Lägg aldrig på underlag på en bokförd verifikation utan att användaren bett om det; det loggas i behandlingshistoriken.
