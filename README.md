@@ -112,6 +112,10 @@ The server also exposes two prompts: `bokfor_utkast` (book my drafts) and `overs
 | `bokslut` | Year-end: checklist, depreciation, accruals, KU31, closing the year, SIE export |
 | `kolla` | Read-only audit with a prioritised to-do list |
 
+## License
+
+The plugin, skills and documentation in this repo are MIT licensed, see [LICENSE](LICENSE). Numera itself and its server are proprietary.
+
 ## Support
 
 [support@usenumera.se](mailto:support@usenumera.se). Numera and the assistants are tools: check your VAT return before you file it, and consider having an accountant review the year-end.

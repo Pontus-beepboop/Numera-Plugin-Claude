@@ -19,5 +19,6 @@
     "mcp",
     "swedish-bookkeeping",
     "accounting"
-  ]
+  ],
+  "license": "MIT"
 }
