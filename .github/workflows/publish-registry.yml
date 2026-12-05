@@ -1,0 +1,27 @@
+name: Publicera i MCP Registry
+
+# Körs bara för hand: Actions, Publicera i MCP Registry, Run workflow.
+# Höj "version" i server.json innan varje ny publicering, samma version går inte att publicera två gånger.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema && python3 scripts/check.py
+      - name: Installera mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+      - name: Logga in med GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publicera server.json
+        run: ./mcp-publisher publish
