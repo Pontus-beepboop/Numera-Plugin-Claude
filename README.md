@@ -2,7 +2,7 @@
 
 [![mcptry](https://mcptry.com/badge/io.github.Pontus-beepboop/numera)](https://mcptry.com/servers/io.github.Pontus-beepboop/numera)
 
-**Swedish bookkeeping for Claude and ChatGPT.** [Numera](https://usenumera.se) is a Swedish bookkeeping app for sole traders (enskild firma) and limited companies (aktiebolag): BAS chart of accounts, VAT (moms), payroll and employer declarations, Peppol e-invoicing, and year-end with K2 and NE. Your books are end-to-end encrypted, and Numera has a built-in MCP server with 114 tools, so Claude, ChatGPT and other MCP clients can read the books, draft vouchers and invoices, and help you close the month.
+**Swedish bookkeeping for Claude and ChatGPT.** [Numera](https://usenumera.se) is a Swedish bookkeeping app for sole traders (enskild firma) and limited companies (aktiebolag): BAS chart of accounts, VAT (moms), payroll and employer declarations, Peppol e-invoicing, and year-end with K2 and NE. Your books are end-to-end encrypted, and Numera has a built-in MCP server with 117 tools, so Claude, ChatGPT and other MCP clients can read the books, draft vouchers and invoices, and help you close the month.
 
 - Remote MCP endpoint: `https://app.usenumera.se/mcp` (Streamable HTTP, OAuth 2.1 with PKCE)
 - Website: [usenumera.se](https://usenumera.se)
@@ -74,14 +74,14 @@ Any client that supports Streamable HTTP and OAuth (dynamic client registration,
 
 ## Tools
 
-114 tools in eleven groups. Full list with descriptions and read or write status: [docs/tools.md](docs/tools.md) (machine readable: [docs/tools.json](docs/tools.json)).
+117 tools in eleven groups. Full list with descriptions and read or write status: [docs/tools.md](docs/tools.md) (machine readable: [docs/tools.json](docs/tools.json)).
 
 | Group | Tools |
 |---|---|
-| Company and overview | `get_company`, `list_companies`, `lookup_company`, `setup_company`, `save_company_instructions`, `list_notifications`, `audit`, `month_close_status`, `numera_receipts` |
-| Vouchers, drafts and documents | `list_drafts`, `get_voucher`, `attach_document`, `list_vouchers`, `search_accounts`, `account_balances`, `propose_booking`, `book_vouchers`, `correct_voucher`, `list_voucher_gaps`, `list_voucher_comments`, `add_voucher_comment`, `resolve_voucher_comment`, `save_counterparty_rule`, `list_invoice_inbox`, `import_invoice_inbox`, `find_receipts_in_mail`, `read_mail`, `import_receipts_from_mail` |
+| Company and overview | `get_company`, `list_companies`, `lookup_company`, `setup_company`, `save_company_instructions`, `list_notifications`, `audit`, `dismiss_duplicate`, `month_close_status`, `numera_receipts` |
+| Vouchers, drafts and documents | `list_drafts`, `get_voucher`, `attach_document`, `list_vouchers`, `search_accounts`, `account_balances`, `propose_booking`, `propose_opening_balance`, `book_vouchers`, `correct_voucher`, `list_voucher_gaps`, `list_voucher_comments`, `add_voucher_comment`, `resolve_voucher_comment`, `save_counterparty_rule`, `list_invoice_inbox`, `import_invoice_inbox`, `find_receipts_in_mail`, `read_mail`, `import_receipts_from_mail` |
 | Invoices, quotes, customers and articles | `list_invoices`, `create_invoice_draft`, `issue_invoice`, `invoice_send_options`, `create_credit_note`, `register_payment`, `batch_remind_overdue`, `payment_details`, `quote_responses`, `quote_to_invoice`, `list_recurring_invoices`, `save_recurring_invoice`, `run_recurring_invoices`, `list_customers`, `create_customer`, `update_customer`, `list_articles`, `save_article` |
-| Suppliers, purchasing and stock | `list_suppliers`, `save_supplier`, `supplier_overview`, `supplier_credit_note`, `attest_status`, `list_purchase_orders`, `save_purchase_order`, `receive_purchase_order`, `list_stock`, `save_stock_item`, `stock_change` |
+| Suppliers, purchasing and stock | `list_suppliers`, `save_supplier`, `supplier_overview`, `supplier_credit_note`, `settle_supplier_credit`, `attest_status`, `list_purchase_orders`, `save_purchase_order`, `receive_purchase_order`, `list_stock`, `save_stock_item`, `stock_change` |
 | Bank and daily takings | `list_bank_transactions`, `import_bank_transactions`, `match_bank_transaction`, `fetch_bank_transactions`, `list_day_cash`, `add_day_cash`, `swish_to_day_cash`, `propose_payout`, `fetch_day_cash`, `import_ecommerce_payout` |
 | VAT and tax | `vat_report`, `settle_vat`, `oss_report`, `control_statements`, `ab_tax_overview` |
 | Payroll, staff, time and mileage | `list_employees`, `save_employee`, `run_payroll`, `post_payslips`, `payroll_summary`, `book_agi_payment`, `book_vacation_accrual`, `list_tax_tables`, `list_absences`, `add_absence`, `add_hours`, `unsocial_rules`, `save_unsocial_rule`, `personnel_reminders`, `list_staff_reports`, `list_time`, `add_time`, `attest_time`, `list_mileage`, `add_mileage_trip` |
@@ -128,7 +128,7 @@ The plugin, skills and documentation in this repo are MIT licensed, see [LICENSE
 
 ## Svenska
 
-**Numera** är ett svenskt bokföringsprogram för enskild firma och aktiebolag, med BAS-kontoplanen, moms, löner och arbetsgivardeklaration, e-faktura via Peppol och bokslut med K2 och NE-bilaga. Bokföringen är krypterad hela vägen, och Numera har en inbyggd MCP-server med 114 verktyg. Claude, ChatGPT och andra AI-assistenter kan läsa bokföringen, lägga in kvitton och fakturor som utkast och hjälpa dig med månadsavslut, moms och bokslut.
+**Numera** är ett svenskt bokföringsprogram för enskild firma och aktiebolag, med BAS-kontoplanen, moms, löner och arbetsgivardeklaration, e-faktura via Peppol och bokslut med K2 och NE-bilaga. Bokföringen är krypterad hela vägen, och Numera har en inbyggd MCP-server med 117 verktyg. Claude, ChatGPT och andra AI-assistenter kan läsa bokföringen, lägga in kvitton och fakturor som utkast och hjälpa dig med månadsavslut, moms och bokslut.
 
 **Säkerhet: AI:n föreslår, du bestämmer.** Allt blir utkast som du granskar. Assistenten bokför, gör klart fakturor, bokför löner, avräknar moms eller låser året bara när du uttryckligen ber om det, och visar allt den bokfört. Den skickar aldrig fakturor, lämnar aldrig in deklarationer och kan inte ta bort något. Bokförda verifikationer rättas bara med en rättelseverifikation, och låsta räkenskapsår och avräknade momsperioder går inte att ändra, inte heller för AI:n. Synken är krypterad, och Numera ber om ditt godkännande innan bokföringen delas med Claude eller ChatGPT.
 

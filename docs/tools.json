@@ -112,6 +112,12 @@
       "description_sv": "Samma kontroll som sidan Kontroll: en prioriterad lista över fel och luckor. Ändrar inget"
     },
     {
+      "name": "dismiss_duplicate",
+      "category": "company",
+      "read_only": false,
+      "description_sv": "Inte en dubblett: markerar en möjlig dubblett från audit som riktig (samma som knappen under Kontroll). Ändrar ingen verifikation, loggas"
+    },
+    {
       "name": "month_close_status",
       "category": "company",
       "read_only": true,
@@ -164,6 +170,12 @@
       "category": "vouchers",
       "read_only": false,
       "description_sv": "Skapar eller uppdaterar ett **utkast**, bokför aldrig. Köp på 1220/1210 får en avskrivningsplan (standard 5 år, `depreciation_years`, 0 = ingen) så att inventarien hamnar i anläggningsregistret. Köp under ett halvt prisbasbelopp (prisbasbeloppet per år i `AssetRules`) får ingen plan av sig själv och en varning om att 5410 oftast är enklare"
+    },
+    {
+      "name": "propose_opening_balance",
+      "category": "vouchers",
+      "read_only": false,
+      "description_sv": "Ingående balans som utkast på räkenskapsårets första dag (saldona när företaget börjar bokföra i Numera, skillnaden till eget kapital)"
     },
     {
       "name": "book_vouchers",
@@ -370,7 +382,13 @@
       "name": "supplier_credit_note",
       "category": "purchasing",
       "read_only": false,
-      "description_sv": "Utkast till en kreditnota från en leverantör på en bokförd leverantörsfaktura (backar kostnad och moms, minskar skulden när den bokförs)"
+      "description_sv": "Utkast till en kreditnota från en leverantör på en bokförd leverantörsfaktura (backar kostnad och moms, minskar skulden när den bokförs). På en betald faktura blir den ett tillgodo hos leverantören"
+    },
+    {
+      "name": "settle_supplier_credit",
+      "category": "purchasing",
+      "read_only": false,
+      "description_sv": "Tillgodo hos en leverantör (kreditnota på en betald faktura): pengarna tillbaka till banken, eller avdrag på en annan obetald faktura från samma leverantör"
     },
     {
       "name": "attest_status",

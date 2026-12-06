@@ -30,6 +30,7 @@ NOT_TOOLS = {
     "supplier_id", "invoice_voucher_id", "all_due", "eur_rate", "skattekonto", "depreciation_years",
     "receipt_id", "not_found", "use_agreed_fee", "include_baseline", "schedule_id", "installment_index", "income_year",
     "employee_ids", "payslip_ids", "include_reminder_fee", "quote_id", "foraldraledig", "kind",
+    "finding_id", "bank_account", "target_invoice_voucher_id",
 }
 
 errors = []

@@ -3,7 +3,7 @@
 Byggd ur `docs/tools.json` med `python3 scripts/check.py --write`. Synkad med huvudrepot 2026-12-05.
 Ändra inte den här filen för hand.
 
-114 verktyg. **Läser** ändrar ingenting. **Ändrar** skapar eller ändrar utkast och register,
+117 verktyg. **Läser** ändrar ingenting. **Ändrar** skapar eller ändrar utkast och register,
 och de få som bokför eller låser gör det bara när användaren uttryckligen ber om det.
 
 ## Företaget och översikt (Company and overview)
@@ -17,6 +17,7 @@ och de få som bokför eller låser gör det bara när användaren uttryckligen 
 | `save_company_instructions` | Ändrar | Sparar företagets egna instruktioner för bokföringen (högst 2 000 tecken) |
 | `list_notifications` | Läser | Samma som klockan i Numera: inkomna e-fakturor som väntar på att bokföras och raderna i Att göra, med var i Numera de görs |
 | `audit` | Läser | Samma kontroll som sidan Kontroll: en prioriterad lista över fel och luckor. Ändrar inget |
+| `dismiss_duplicate` | Ändrar | Inte en dubblett: markerar en möjlig dubblett från audit som riktig (samma som knappen under Kontroll). Ändrar ingen verifikation, loggas |
 | `month_close_status` | Läser | Visa checklista och resultat för "Stäng månaden på 2 min" (bank, kvitton, utkast, periodiseringar, löner, frågor) |
 | `numera_receipts` | Ändrar | Kvittona för det användaren har betalat till Numera (abonnemang, e-faktura och Numera AI utöver det som ingår). Med `receipt_id` läggs kvittot som utkast med PDF:en som underlag (5420, 2640, 1930). Bokför inget |
 
@@ -31,6 +32,7 @@ och de få som bokför eller låser gör det bara när användaren uttryckligen 
 | `search_accounts` | Läser | Sök i kontoplanen med förklaringar och exempel |
 | `account_balances` | Läser | Saldon per konto för en period |
 | `propose_booking` | Ändrar | Skapar eller uppdaterar ett **utkast**, bokför aldrig. Köp på 1220/1210 får en avskrivningsplan (standard 5 år, `depreciation_years`, 0 = ingen) så att inventarien hamnar i anläggningsregistret. Köp under ett halvt prisbasbelopp (prisbasbeloppet per år i `AssetRules`) får ingen plan av sig själv och en varning om att 5410 oftast är enklare |
+| `propose_opening_balance` | Ändrar | Ingående balans som utkast på räkenskapsårets första dag (saldona när företaget börjar bokföra i Numera, skillnaden till eget kapital) |
 | `book_vouchers` | Ändrar | Bokför utkast, bara när användaren uttryckligen ber om det. Visar allt som bokfördes |
 | `correct_voucher` | Ändrar | Rättar en bokförd verifikation med en rättelseverifikation (utkast för den rätta) |
 | `list_voucher_gaps` | Läser | Luckor i verifikationsnumreringen och om de är förklarade |
@@ -74,7 +76,8 @@ och de få som bokför eller låser gör det bara när användaren uttryckligen 
 | `list_suppliers` | Läser | Leverantörsregistret med adress, betalningsvillkor och bankuppgifter |
 | `save_supplier` | Ändrar | Lägger till eller ändrar en leverantör, stoppas om samma namn eller organisationsnummer redan finns. Bankuppgifter blir förslag som användaren godkänner |
 | `supplier_overview` | Läser | Per leverantör: köpt i år, obetalt, förfallet, senaste köp, inköpsorder på väg, eller en leverantörs kvitton och fakturor |
-| `supplier_credit_note` | Ändrar | Utkast till en kreditnota från en leverantör på en bokförd leverantörsfaktura (backar kostnad och moms, minskar skulden när den bokförs) |
+| `supplier_credit_note` | Ändrar | Utkast till en kreditnota från en leverantör på en bokförd leverantörsfaktura (backar kostnad och moms, minskar skulden när den bokförs). På en betald faktura blir den ett tillgodo hos leverantören |
+| `settle_supplier_credit` | Ändrar | Tillgodo hos en leverantör (kreditnota på en betald faktura): pengarna tillbaka till banken, eller avdrag på en annan obetald faktura från samma leverantör |
 | `attest_status` | Läser | Attest av leverantörsfakturor: regeln och vilka fakturor som väntar på attest. Läser bara, attestera gör en person själv |
 | `list_purchase_orders` | Läser | Inköpsordrarna med status, beställt och mottaget antal och kopplad leverantörsfaktura |
 | `save_purchase_order` | Ändrar | Skapar eller ändrar ett **utkast** till inköpsorder. Bokförs och skickas inte |

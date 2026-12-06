@@ -21,7 +21,7 @@ description: Sätter upp ett nytt företag i Numera direkt i chatten, slår upp 
    - Aktiebolag: vilken månad räkenskapsåret börjar.
 5. Anropa `setup_company` **utan** `confirm` och läs upp förhandsvisningen.
 6. Först när användaren sagt ja: anropa `setup_company` igen med samma uppgifter och `confirm: true`.
-7. Berätta att företaget är upplagt (säg om `get_company` visar testläge eller låst läge) och föreslå nästa steg: lägga in första kvittot, läsa in kontoutdraget, eller importera gammal bokföring med SIE om användaren byter från Fortnox, Visma, Bokio, Spiris eller ett annat program (Inställningar → Importera SIE i Numera, eller här i chatten: `import_sie` visar först en förhandsvisning och importerar med `confirm: true` först när användaren sagt ja).
+7. Berätta att företaget är upplagt (säg om `get_company` visar testläge eller låst läge) och föreslå nästa steg: lägga in första kvittot, läsa in kontoutdraget, eller importera gammal bokföring med SIE om användaren byter från Fortnox, Visma, Bokio, Spiris eller ett annat program (Inställningar → Importera SIE i Numera, eller här i chatten: `import_sie` visar först en förhandsvisning och importerar med `confirm: true` först när användaren sagt ja). Börjar företaget bokföra i Numera mitt i livet utan SIE-fil (nystartat aktiebolag med aktiekapitalet på banken, eller byte från Excel eller papper): `propose_opening_balance` lägger ingående balans som utkast på räkenskapsårets första dag, som användaren kontrollerar och bokför.
 
 ## Principer
 

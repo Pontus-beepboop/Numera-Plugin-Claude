@@ -5,14 +5,14 @@ description: Kontrollerar bokföringen i Numera utan att ändra något och ger e
 
 # Kontrollera bokföringen
 
-Bara läsning. Anropa aldrig `propose_booking` i den här skillen.
+Bara läsning. Anropa aldrig `propose_booking` i den här skillen. Det enda som får ändras är en möjlig dubblett som användaren själv säger är riktig (se punkt 4).
 
 ## Kontroller
 
 1. `get_company`: företagsform, metod, momsperiod, låst läge, deklarationsdatum och antal utkast.
 2. **Numeras kontrollkörning.** `audit` (gärna `min_priority: "medel"` först). Den ger en prioriterad lista med var i Numera varje sak rättas. Bygg vidare på den, upprepa den inte rakt av.
 3. **Gamla utkast.** `list_drafts`. Ett utkast vars datum ligger mer än 50 dagar efter månadens slut ska bokföras snarast (bokföringslagen 5 kap. 2 §).
-4. **Möjliga dubbletter.** `list_vouchers` för perioden. Flagga verifikationer med samma motpart, samma belopp och datum inom några dagar. Säg "möjlig dubblett", inte "dubblett".
+4. **Möjliga dubbletter.** `audit` listar dem med ett `finding_id`. Komplettera med `list_vouchers` för perioden: samma motpart, samma belopp och datum inom några dagar. Säg "möjlig dubblett", inte "dubblett". Säger användaren att båda är riktiga (samma hyra två månader i rad): `dismiss_duplicate` med fyndets `finding_id`, så visas den inte igen. Fråga först och gör det aldrig på eget initiativ. Är den en riktig dubblett rättas den i Numera med en rättelseverifikation.
 5. **Saldon som ser fel ut.** `account_balances` för innevarande år:
    - 1930 (företagskontot) i kredit, dvs. negativt saldo på banken.
    - Aktiebolag: 2893 i debet betyder att bolaget har lånat ut pengar till ägaren, vilket normalt är förbjudet (ABL 21 kap.).

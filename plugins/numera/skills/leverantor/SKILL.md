@@ -21,6 +21,10 @@ description: Sköter leverantörsfakturor och inköp i Numera, inkomna e-fakturo
 
 - Har en leverantörsfaktura betalats: koppla bankraden med `match_bank_transaction`, eller `register_payment` med `voucher_id` och datum (ett mindre belopp blir en delbetalning).
 - Kreditnota från leverantören: `supplier_credit_note` med `invoice_voucher_id` (och `amount` vid delkredit). Det blir ett utkast som användaren bokför.
+- Kreditnota på en faktura som redan är betald: ange `amount`. Kreditnotan får vara större än det som är kvar att betala men inte större än fakturan, och när den är bokförd står leverantören skyldig företaget resten (ett tillgodo, `list_invoices` visar minus kvar). Fråga användaren hur pengarna kommer och använd `settle_supplier_credit`:
+  - `how: "bank"`: pengarna har kommit tillbaka till banken (`bank_account`, standard 1930). Har kontoutdraget lästs in kan bankraden i stället kopplas mot tillgodot med `match_bank_transaction`.
+  - `how: "offset"` med `target_invoice_voucher_id`: tillgodot dras av på en annan obetald faktura från samma leverantör. Inga pengar rör sig, det som är kvar att betala på den fakturan minskar.
+  - Båda bokförs direkt, som en betalning, så gör det bara när användaren har sagt ja.
 
 ## Leverantörsregistret
 
