@@ -1,5 +1,7 @@
 # Numera MCP server and Claude plugin
 
+[![mcptry](https://mcptry.com/badge/io.github.Pontus-beepboop/numera)](https://mcptry.com/servers/io.github.Pontus-beepboop/numera)
+
 **Swedish bookkeeping for Claude and ChatGPT.** [Numera](https://usenumera.se) is a Swedish bookkeeping app for sole traders (enskild firma) and limited companies (aktiebolag): BAS chart of accounts, VAT (moms), payroll and employer declarations, Peppol e-invoicing, and year-end with K2 and NE. Your books are end-to-end encrypted, and Numera has a built-in MCP server with 114 tools, so Claude, ChatGPT and other MCP clients can read the books, draft vouchers and invoices, and help you close the month.
 
 - Remote MCP endpoint: `https://app.usenumera.se/mcp` (Streamable HTTP, OAuth 2.1 with PKCE)
