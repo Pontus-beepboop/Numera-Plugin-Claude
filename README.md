@@ -105,7 +105,7 @@ The server also exposes two prompts: `bokfor_utkast` (book my drafts) and `overs
 | `kvitton` | Finds receipts and invoices in your email and imports them as drafts |
 | `faktura` | Invoices, quotes, recurring invoices, payments, reminders, customers and articles |
 | `leverantor` | Supplier invoices, incoming e-invoices, approval, payments, purchase orders and stock |
-| `dagskassa` | Daily takings from card, Swish, cash register, Zettle and Stripe |
+| `dagskassa` | Daily takings from card, Swish, cash register, Zettle, SumUp, Stripe, Shopify and Klarna |
 | `moms` | VAT return box by box, VAT settlement and EU OSS |
 | `lon` | Payroll, payslips, employer declaration totals and employees |
 | `personal` | Absence, sick leave, hours, overtime and staff reminders |

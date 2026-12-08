@@ -98,7 +98,7 @@ och de få som bokför eller låser gör det bara när användaren uttryckligen 
 | `add_day_cash` | Ändrar | Lägger in en dags försäljning (per momssats och betalsätt) som **utkast** |
 | `swish_to_day_cash` | Ändrar | Gör en dagskassa per dag (utkast) av bankens Swish-inbetalningar och kopplar raderna |
 | `propose_payout` | Ändrar | Skapar ett **utkast** för en utbetalning från kortinlösaren, Swish eller en betaltjänst, med avgiften på 6570 |
-| `fetch_day_cash` | Ändrar | Hämtar dagarna som saknas från Zettle eller Stripe som utkast (där Numera har nyckeln: apparna och webbappen) |
+| `fetch_day_cash` | Ändrar | Hämtar dagarna som saknas från Zettle, SumUp, Stripe, Shopify eller Klarna som utkast (där Numera har nyckeln: apparna och webbappen) |
 | `import_ecommerce_payout` | Ändrar | Importera CSV-utbetalningsrapporter från Shopify, WooCommerce eller Klarna som dagskassa-utkast |
 
 ## Moms och skatt (VAT and tax)

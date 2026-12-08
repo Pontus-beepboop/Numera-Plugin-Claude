@@ -10,7 +10,7 @@
       "name": "numera",
       "source": "./plugins/numera",
       "description": "Arbetsflöden för Numera i Claude: översikt, fakturor och offerter, bokför kvitton, kvitton i e-posten, leverantörsfakturor, dagskassa, moms, löner, personal, rapporter, månadsavslut, bokslut och kontroll. Claude bokför bara när du ber om det och visar allt den bokfört.",
-      "version": "0.9.0"
+      "version": "0.9.1"
     },
     {
       "name": "numera-mac",

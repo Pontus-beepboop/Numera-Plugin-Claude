@@ -1,6 +1,6 @@
 ---
 name: dagskassa
-description: Sköter dagskassan i Numera, alltså dagens försäljning med kort, Swish, kassa och betaltjänster som Zettle och Stripe. Lägger in dagar som utkast, läser av en Z-rapport, gör dagskassor av Swish på kontoutdraget och bokar utbetalningar från kortföretaget. Använd när användaren pratar om dagskassa, kassa, Z-rapport, kortbetalningar, Swish-försäljning, Zettle eller Stripe.
+description: Sköter dagskassan i Numera, alltså dagens försäljning med kort, Swish, kassa och betaltjänster som Zettle, SumUp, Stripe, Shopify och Klarna. Lägger in dagar som utkast, läser av en Z-rapport, gör dagskassor av Swish på kontoutdraget och bokar utbetalningar från kortföretaget. Använd när användaren pratar om dagskassa, kassa, Z-rapport, kortbetalningar, Swish-försäljning, Zettle, SumUp, Stripe, Shopify eller Klarna.
 ---
 
 # Dagskassan
@@ -18,10 +18,12 @@ Företag med många små köp bokför inte varje köp. De lägger in en dagskass
 - `add_day_cash` skapar ett utkast. Summan av försäljningen och summan av betalningarna ska vara lika. Går det inte ihop: fråga, gissa inte.
 - Bokför med `book_vouchers` först när användaren har godkänt siffrorna.
 
-## Zettle och Stripe
+## Zettle, SumUp, Stripe, Shopify och Klarna
 
-- `fetch_day_cash` hämtar dagarna till och med i går som utkast, om användaren har kopplat tjänsten under Dagskassa i Numera.
-- Be aldrig om API-nyckeln i chatten. Nyckeln lägger användaren in själv i Numera under Dagskassa, Hämta automatiskt.
+- `fetch_day_cash` (source: zettle, sumup, stripe, shopify eller klarna) hämtar dagarna till och med i går som utkast, om användaren har kopplat tjänsten under Dagskassa i Numera. Momsen kommer från köpen (SumUp och Shopify per vara eller order); Stripe och köp utan moms får satsen användaren valt.
+- Klarna redovisas per utbetalning: en dagskassa per utbetalningsdag med köp, returer och avgifter. Säljer användaren via Shopify kommer Klarnaköpen redan med där, så hämta inte från båda.
+- Läs anteckningen på varje dag och berätta om sådant som behöver kontrolleras (obetalda ordrar, andra poster i en utbetalning, köp i annan valuta).
+- Be aldrig om API-nyckeln i chatten. Nycklar och inloggningar lägger användaren in själv i Numera under Dagskassa, Hämta automatiskt.
 - Svarar verktyget att hämtningen görs i Numera: be användaren öppna Dagskassa och trycka Hämta försäljning, och fortsätt sedan med `list_day_cash`.
 
 ## Swish som kommer direkt in på banken
