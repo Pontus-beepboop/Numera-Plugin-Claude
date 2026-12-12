@@ -33,6 +33,9 @@ NOT_TOOLS = {
     "finding_id", "bank_account", "target_invoice_voucher_id",
 }
 
+# Muses klassning (riktlinjerna 3.2, 2026-12-12): read, write eller sensitive (bokför, låser eller kostar).
+MUSE_CLASS = {"read": "Read", "write": "Write", "sensitive": "Sensitive write"}
+
 errors = []
 
 
@@ -66,14 +69,40 @@ def build_tools_md(data):
         f"{len(data['tools'])} verktyg. **Läser** ändrar ingenting. **Ändrar** skapar eller ändrar utkast och register,",
         "och de få som bokför eller låser gör det bara när användaren uttryckligen ber om det.",
         "",
+        "## For reviewers (Muse and other MCP clients)",
+        "",
+        "- **Endpoint:** `https://app.usenumera.se/mcp`, Streamable HTTP (POST only, no SSE).",
+        "- **Auth:** OAuth 2.1 authorization code with PKCE (S256), public client, dynamic client registration at",
+        "  `https://app.usenumera.se/oauth/register`. Metadata: `/.well-known/oauth-authorization-server` and",
+        "  `/.well-known/oauth-protected-resource`. The owner of the books approves the connection in Numera and can",
+        "  tick *Bara läsa* (read only): the connection then lists and accepts only the Read tools.",
+        "- **Inputs and outputs:** full JSON schemas for every tool in",
+        "  [server-card.json](https://app.usenumera.se/.well-known/mcp/server-card.json) and from `tools/list`.",
+        "  Results carry `structuredContent` and a Swedish text summary.",
+        "- **Side effects:** Read tools change nothing. Write tools create or change drafts and registers; nothing is",
+        "  posted. Sensitive write tools post vouchers, issue invoices, post payroll, settle VAT or lock the year, and run",
+        "  only when the user explicitly asks. Posted vouchers are sealed and can only be corrected with a reversing",
+        "  voucher (Swedish Bookkeeping Act). Every change is recorded in Numera's change log.",
+        "- **Errors and status:** tool errors return `isError: true` with a Swedish explanation (for example debit and",
+        "  credit not balancing). An unknown or removed connection gets HTTP 401 or 404, a tool outside the connection's",
+        "  scope gets JSON-RPC error -32602.",
+        "- **Rate limits:** 120 requests per minute per connection, HTTP 429 above.",
+        "- **Availability:** the three Kvittokollen tools appear only when the user has shared their e-mail with the",
+        "  connection.",
+        "",
+        f"Muse classes: {sum(t['muse'] == 'read' for t in data['tools'])} Read, "
+        f"{sum(t['muse'] == 'write' for t in data['tools'])} Write, "
+        f"{sum(t['muse'] == 'sensitive' for t in data['tools'])} Sensitive write.",
+        "",
     ]
     for c in data["categories"]:
         tools = by_cat[c["key"]]
-        out += [f"## {c['sv']} ({c['en']})", "", "| Verktyg | Typ | Gör |", "|---|---|---|"]
+        out += [f"## {c['sv']} ({c['en']})", "", "| Verktyg | Typ | Muse | Gör |", "|---|---|---|---|"]
         for t in tools:
             kind = "Läser" if t["read_only"] else "Ändrar"
+            muse = MUSE_CLASS[t["muse"]]
             extra = f" ({t['availability']})" if t.get("availability") else ""
-            out.append(f"| `{t['name']}` | {kind} | {t['description_sv']}{extra} |")
+            out.append(f"| `{t['name']}` | {kind} | {muse} | {t['description_sv']}{extra} |")
         out.append("")
     out += ["## Promptar", "", "| Prompt | Titel |", "|---|---|"]
     for p in data["prompts"]:
